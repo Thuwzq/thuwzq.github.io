@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogPostLayout from '../../layouts/BlogPost.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: post,
+  }));
+}
+
+const post = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <Header />
+  <main class="page-content">
+    <div class="container">
+      <a href="/blog" class="back-link">← 返回博客列表</a>
+      <BlogPostLayout
+        title={post.data.title}
+        pubDate={post.data.pubDate}
+        category={post.data.category}
+        tags={post.data.tags}
+      >
+        <Content />
+      </BlogPostLayout>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+</style>

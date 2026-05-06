@@ -1,0 +1,179 @@
+---
+interface Props {
+  title: string;
+  pubDate: Date;
+  category?: string;
+  tags?: string[];
+}
+
+const { title, pubDate, category, tags = [] } = Astro.props;
+---
+
+<article class="prose">
+  <header class="post-header">
+    <h1 class="post-title">{title}</h1>
+    <div class="post-meta">
+      <time datetime={pubDate.toISOString()}>
+        {pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}
+      </time>
+      {category && <span class="post-category">{category}</span>}
+    </div>
+    {tags.length > 0 && (
+      <div class="post-tags">
+        {tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )}
+  </header>
+  <div class="post-content">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .prose {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .post-header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-title {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    color: var(--color-text);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .post-category {
+    padding: 2px 10px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    border-radius: 100px;
+    background: var(--color-bg-alt);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  .post-content {
+    line-height: 1.8;
+  }
+
+  .post-content :global(h2) {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+  }
+
+  .post-content :global(h3) {
+    margin-top: 2rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+  }
+
+  .post-content :global(p) {
+    margin-bottom: 1.2rem;
+  }
+
+  .post-content :global(ul), .post-content :global(ol) {
+    margin-bottom: 1.2rem;
+    padding-left: 1.5rem;
+  }
+
+  .post-content :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .post-content :global(blockquote) {
+    border-left: 3px solid var(--color-primary);
+    padding: 12px 20px;
+    margin: 1.5rem 0;
+    background: var(--color-bg-alt);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--color-text-secondary);
+  }
+
+  .post-content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 2px 6px;
+    background: var(--color-bg-alt);
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+  }
+
+  .post-content :global(pre) {
+    margin: 1.5rem 0;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .post-content :global(pre code) {
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+  .post-content :global(img) {
+    border-radius: var(--radius-md);
+    margin: 1.5rem 0;
+  }
+
+  .post-content :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .post-content :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+
+  .post-content :global(th), .post-content :global(td) {
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .post-content :global(th) {
+    background: var(--color-bg-alt);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .post-title {
+      font-size: 1.7rem;
+    }
+  }
+</style>

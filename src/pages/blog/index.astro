@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = [...new Set(allPosts.map((post) => post.data.category))];
+const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))];
+---
+
+<BaseLayout title="知识库" description="魏子淇的知识库 - 技术思考与学习笔记">
+  <Header />
+  <main class="page-content">
+    <div class="container">
+      <div class="blog-layout">
+        <!-- Sidebar -->
+        {allPosts.length > 0 && (
+          <aside class="blog-sidebar">
+            <div class="filter-section">
+              <h3>分类</h3>
+              <div class="filter-list">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                {categories.map((cat) => (
+                  <button class="filter-btn" data-filter={cat}>{cat}</button>
+                ))}
+              </div>
+            </div>
+            <div class="filter-section">
+              <h3>标签</h3>
+              <div class="tag-cloud">
+                {allTags.map((tag) => (
+                  <span class="tag-item">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </aside>
+        )}
+
+        <!-- Posts -->
+        <div class="blog-main">
+          <div class="page-head">
+            <span class="eyebrow">Blog</span>
+            <h1 class="blog-title">知识<span class="gradient-text">库</span></h1>
+            <p class="blog-subtitle">技术思考与学习笔记</p>
+          </div>
+
+          {sortedPosts.length > 0 ? (
+            <div class="blog-list">
+              {sortedPosts.map((post) => (
+                <a href={`/blog/${post.slug}`} class="blog-item">
+                  <div class="blog-item-meta">
+                    <span class="blog-item-category">{post.data.category}</span>
+                    <time class="blog-item-date">
+                      {post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </time>
+                  </div>
+                  <h2 class="blog-item-title">{post.data.title}</h2>
+                  <p class="blog-item-desc">{post.data.description}</p>
+                  <div class="blog-item-tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="blog-tag">{tag}</span>
+                    ))}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div class="blog-empty">
+              <div class="empty-icon-wrap">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <h3 class="empty-title">知识库正在筹备中</h3>
+              <p class="empty-text">暂无文章，敬请期待。未来将分享传输协议、CDN 架构、视频传输等领域的思考与实践。</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+<style>
+  .blog-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+
+  .blog-layout:has(.blog-empty) {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar */
+  .filter-section {
+    margin-bottom: 28px;
+  }
+
+  .filter-section h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--color-text);
+  }
+
+  .filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    text-align: left;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+  }
+
+  .filter-btn.active {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag-item {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tag-item:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  /* Main */
+  .page-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .blog-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+  }
+
+  .blog-subtitle {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+  }
+
+  .blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .blog-item {
+    text-decoration: none;
+    padding: 24px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s var(--ease-out);
+  }
+
+  .blog-item:hover {
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  /* Empty */
+  .blog-empty {
+    text-align: center;
+    padding: 88px 24px;
+    background: var(--color-bg-card);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-xl);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .empty-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(139, 92, 246, 0.08));
+    color: var(--color-primary);
+    margin-bottom: 20px;
+  }
+
+  .empty-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--color-text);
+  }
+
+  .empty-text {
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .blog-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .blog-item-category {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .blog-item-date {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+  }
+
+  .blog-item-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 8px;
+  }
+
+  .blog-item-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .blog-item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .blog-tag {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .blog-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-sidebar {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,367 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Publication {
+  title: string;
+  authors: string;
+  year: number;
+  venue: string;
+  ccf: string;
+  type: string;
+  link: string;
+  firstAuthor?: boolean;
+}
+
+// 按时间倒序排列
+const publications: Publication[] = [
+  {
+    title: 'EMVOD: Elastic Multi-Path QUIC Scheduling for CDN Video-on-Demand Service',
+    authors: 'Ziqi Wei, Qing Li, Tianyun Zhao, Cheng Luo, Changkui Ouyang, Xiaofei Yu, Dayi Zhao, Yong Jiang',
+    year: 2026,
+    venue: 'EuroSys 2026',
+    ccf: 'A',
+    type: 'Conference',
+    link: 'https://dl.acm.org/doi/10.1145/3767295.3803585',
+    firstAuthor: true,
+  },
+  {
+    title: 'QDSR: Accelerating Layer-7 Load Balancing by Direct Server Return with QUIC',
+    authors: 'Ziqi Wei, Zhiqiang Wang, Qing Li, Yuan Yang, Cheng Luo, Fuyu Wang, Yong Jiang, Sijie Yang, Zhenhui Yuan',
+    year: 2024,
+    venue: 'USENIX ATC 2024',
+    ccf: 'A',
+    type: 'Conference',
+    link: 'https://www.usenix.org/conference/atc24/presentation/wei',
+    firstAuthor: true,
+  },
+  {
+    title: 'DiffTREAT: Differentiated Traffic Scheduling Based on RNN in Data Centers',
+    authors: 'Ziqi Wei, Qing Li, Keke Zhu, Jianer Zhou, Longhao Zou, Yong Jiang, Xi Xiao',
+    year: 2022,
+    venue: 'IEEE Transactions on Cloud Computing',
+    ccf: 'B',
+    type: 'Journal',
+    link: 'https://ieeexplore.ieee.org/abstract/document/9895430',
+    firstAuthor: true,
+  },
+];
+
+const ccfColors: Record<string, string> = {
+  A: '#dc2626',
+  B: '#2563eb',
+  C: '#059669',
+};
+
+const typeColors: Record<string, string> = {
+  Conference: '#6366f1',
+  Journal: '#0891b2',
+  Preprint: '#d97706',
+  Workshop: '#7c3aed',
+};
+---
+
+<BaseLayout title="发表论文" description="魏子淇的学术论文与研究成果">
+  <Header />
+  <main class="page-content">
+    <div class="container narrow">
+      <div class="page-head">
+        <span class="eyebrow">Publications</span>
+        <h1 class="page-title">发表<span class="gradient-text">论文</span></h1>
+        <p class="page-subtitle">学术论文与研究成果</p>
+      </div>
+
+      {publications.length > 0 ? (
+        <>
+          <div class="pub-stats">
+            <div class="stat-item">
+              <span class="stat-number">{publications.length}</span>
+              <span class="stat-label">论文总数</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">{publications.filter((p) => p.type === 'Conference').length}</span>
+              <span class="stat-label">会议论文</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">{publications.filter((p) => p.type === 'Journal').length}</span>
+              <span class="stat-label">期刊论文</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">{publications.filter((p) => p.firstAuthor).length}</span>
+              <span class="stat-label">一作论文</span>
+            </div>
+          </div>
+
+          <div class="pub-list">
+            {publications.map((pub, i) => (
+              <a href={pub.link} target="_blank" rel="noopener" class="pub-item">
+                <div class="pub-number">{String(publications.length - i).padStart(2, '0')}</div>
+                <div class="pub-content">
+                  <div class="pub-meta-top">
+                    {pub.firstAuthor && <span class="pub-first-author">★ 一作</span>}
+                    <span class="pub-type" style={`background: ${typeColors[pub.type] || '#6b7280'}`}>{pub.type}</span>
+                    <span class="pub-ccf" style={`background: ${ccfColors[pub.ccf] || '#6b7280'}`}>CCF-{pub.ccf}</span>
+                    <span class="pub-venue">{pub.venue}</span>
+                    <span class="pub-year">{pub.year}</span>
+                  </div>
+                  <h3 class="pub-title">{pub.title}</h3>
+                  <p class="pub-authors">{pub.authors}</p>
+                </div>
+                <div class="pub-arrow">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </div>
+              </a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div class="pub-empty">
+          <div class="empty-icon">📄</div>
+          <p class="empty-text">论文列表更新中，敬请期待...</p>
+        </div>
+      )}
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 920px;
+  }
+
+  .page-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .page-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+  }
+
+  .page-subtitle {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+  }
+
+  /* Stats */
+  .pub-stats {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 28px 16px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-border);
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  /* List */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pub-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 26px;
+    text-decoration: none;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pub-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient-brand);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .pub-item:hover {
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .pub-item:hover::before {
+    opacity: 1;
+  }
+
+  .pub-item:hover .pub-title {
+    color: var(--color-primary);
+  }
+
+  .pub-item:hover .pub-arrow {
+    color: var(--color-primary);
+    transform: translate(2px, -2px);
+  }
+
+  .pub-number {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text-light);
+    flex-shrink: 0;
+    width: 36px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .pub-meta-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pub-type, .pub-ccf, .pub-first-author {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pub-first-author {
+    background: linear-gradient(135deg, #f59e0b, #f43f5e);
+    box-shadow: 0 2px 6px -1px rgba(245, 158, 11, 0.4);
+  }
+
+  .pub-venue {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .pub-year {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+    padding: 2px 8px;
+    background: var(--color-bg-soft);
+    border-radius: 4px;
+  }
+
+  .pub-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+    color: var(--color-text);
+    transition: color 0.2s;
+  }
+
+  .pub-authors {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pub-arrow {
+    flex-shrink: 0;
+    color: var(--color-text-light);
+    margin-top: 4px;
+    transition: all 0.3s var(--ease-out);
+  }
+
+  /* Empty */
+  .pub-empty {
+    text-align: center;
+    padding: 80px 0;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .empty-text {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .pub-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-divider {
+      display: none;
+    }
+
+    .pub-item {
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+    }
+
+    .pub-number {
+      width: auto;
+    }
+
+    .pub-arrow {
+      display: none;
+    }
+  }
+</style>

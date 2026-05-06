@@ -1,0 +1,470 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const researchInterests = [
+  { name: '传输层协议栈', icon: '🔌', desc: 'QUIC / TCP 协议设计与优化' },
+  { name: 'CDN 架构', icon: '🌐', desc: '负载均衡与边缘网络架构' },
+  { name: '视频传输', icon: '📹', desc: '点播 / 直播跨层优化' },
+];
+---
+
+<BaseLayout title="首页">
+  <Header />
+  <main class="page-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text fade-up">
+            <span class="eyebrow">Welcome · 你好</span>
+            <h1 class="hero-name">
+              我是 <span class="gradient-text">魏子淇</span>
+            </h1>
+            <p class="hero-desc">
+              清华大学计算机科学与技术博士研究生，腾讯 TEG 传输层协议栈工程师。专注于 <strong>CDN 架构</strong>、<strong>传输层协议</strong>与<strong>视频传输</strong>领域的研究与工程实践。
+            </p>
+            <div class="hero-actions">
+              <a href="/about" class="btn btn--primary">
+                了解更多
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="/publications" class="btn btn--outline">查看论文</a>
+            </div>
+            <div class="hero-meta">
+              <a href="https://github.com/Thuwzq" target="_blank" rel="noopener" class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Thuwzq
+              </a>
+              <a href="mailto:weiziqi9945@gmail.com" class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                weiziqi9945@gmail.com
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual fade-up" style="animation-delay: 0.15s">
+            <div class="hero-avatar-wrap">
+              <div class="hero-avatar-glow"></div>
+              <div class="hero-avatar">
+                <img class="avatar-img" src="/webpage.jpg" alt="魏子淇" />
+              </div>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Tsinghua · Tencent TEG
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section class="section interests-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Research</span>
+          <h2 class="section-title">研究方向</h2>
+          <p class="section-subtitle">关注网络底层协议与系统架构，致力于将学术研究与大规模工程落地相结合。</p>
+        </div>
+        <div class="interests-grid">
+          {researchInterests.map((interest, i) => (
+            <div class="interest-card fade-up" style={`animation-delay: ${i * 0.08}s`}>
+              <div class="interest-icon">{interest.icon}</div>
+              <h3 class="interest-name">{interest.name}</h3>
+              <p class="interest-desc">{interest.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="section nav-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Explore</span>
+          <h2 class="section-title">快速导航</h2>
+          <p class="section-subtitle">探索网站的各个板块</p>
+        </div>
+        <div class="nav-grid">
+          <a href="/about" class="nav-card">
+            <div class="nav-icon-wrap"><span class="nav-icon">📋</span></div>
+            <h3>个人简历</h3>
+            <p>教育与工作经历</p>
+            <span class="nav-arrow">→</span>
+          </a>
+          <a href="/publications" class="nav-card">
+            <div class="nav-icon-wrap"><span class="nav-icon">📄</span></div>
+            <h3>发表论文</h3>
+            <p>学术论文与研究成果</p>
+            <span class="nav-arrow">→</span>
+          </a>
+          <a href="/projects" class="nav-card">
+            <div class="nav-icon-wrap"><span class="nav-icon">💻</span></div>
+            <h3>项目展示</h3>
+            <p>开源项目与工程实践</p>
+            <span class="nav-arrow">→</span>
+          </a>
+          <a href="/blog" class="nav-card">
+            <div class="nav-icon-wrap"><span class="nav-icon">📝</span></div>
+            <h3>知识库</h3>
+            <p>技术思考与学习笔记</p>
+            <span class="nav-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 88px 0 72px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-mesh);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79, 70, 229, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79, 70, 229, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  .hero .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .hero-name {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+
+  .hero-desc strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hero-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .hero-meta-item:hover {
+    color: var(--color-primary);
+  }
+
+  /* Avatar */
+  .hero-visual {
+    flex-shrink: 0;
+  }
+
+  .hero-avatar-wrap {
+    position: relative;
+    width: 280px;
+  }
+
+  .hero-avatar-glow {
+    position: absolute;
+    inset: -20px;
+    background: var(--gradient-brand);
+    filter: blur(48px);
+    opacity: 0.35;
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-avatar {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-lg);
+    border: 4px solid var(--color-bg);
+    z-index: 1;
+  }
+
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+    z-index: 2;
+    white-space: nowrap;
+  }
+
+  .hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+
+  /* Section head */
+  .section-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-head .section-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Interests */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .interest-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .interest-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-brand);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .interest-card:hover {
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  .interest-card:hover::before {
+    opacity: 1;
+  }
+
+  .interest-icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  .interest-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .interest-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  /* Nav Grid */
+  .nav-section {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .nav-card {
+    position: relative;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    text-decoration: none;
+    transition: all 0.3s var(--ease-out);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  .nav-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(139, 92, 246, 0.12));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    transition: transform 0.3s;
+  }
+
+  .nav-card:hover .nav-icon-wrap {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  .nav-icon {
+    font-size: 1.5rem;
+  }
+
+  .nav-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--color-text);
+  }
+
+  .nav-card p {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .nav-arrow {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: var(--color-text-light);
+    font-size: 1.2rem;
+    transition: all 0.3s;
+  }
+
+  .nav-card:hover .nav-arrow {
+    color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner {
+      flex-direction: column-reverse;
+      text-align: center;
+      gap: 40px;
+    }
+
+    .hero-name {
+      font-size: 2.5rem;
+    }
+
+    .hero-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions, .hero-meta {
+      justify-content: center;
+    }
+
+    .hero-avatar, .hero-avatar-wrap {
+      width: 200px;
+      height: auto;
+    }
+
+    .hero-avatar {
+      width: 200px;
+      height: 200px;
+    }
+
+    .interests-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
