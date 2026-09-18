@@ -116,7 +116,7 @@ const { title, pubDate, category, tags = [] } = Astro.props;
     padding: 12px 20px;
     margin: 1.5rem 0;
     background: var(--color-bg-alt);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: 0 4px 4px 0;
     color: var(--color-text-secondary);
   }
 
@@ -132,7 +132,7 @@ const { title, pubDate, category, tags = [] } = Astro.props;
   .post-content :global(pre) {
     margin: 1.5rem 0;
     padding: 20px;
-    border-radius: var(--radius-md);
+    border-radius: 6px;
     overflow-x: auto;
     border: 1px solid var(--color-border);
   }
@@ -144,7 +144,7 @@ const { title, pubDate, category, tags = [] } = Astro.props;
   }
 
   .post-content :global(img) {
-    border-radius: var(--radius-md);
+    border-radius: 6px;
     margin: 1.5rem 0;
   }
 
