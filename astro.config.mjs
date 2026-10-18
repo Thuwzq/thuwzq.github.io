@@ -3,9 +3,10 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://thuwzq.github.io',
   base: '/',
-  markdown: {
-    shikiConfig: {
-      theme: 'github-light',
-    },
+  redirects: {
+    '/about': '/#about',
+    '/projects': '/#projects',
+    '/publications': '/#publications',
+    '/blog': '/',
   },
 });

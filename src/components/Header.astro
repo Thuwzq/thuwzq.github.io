@@ -1,25 +1,69 @@
 ---
 const currentPath = Astro.url.pathname;
 const navItems = [
-  { label: '首页', href: '/' },
-  { label: '关于', href: '/about' },
-  { label: '项目', href: '/projects' },
-  { label: '论文', href: '/publications' },
-  { label: '笔记', href: '/blog' },
+  { label: '简介', id: 'about' },
+  { label: '研究', id: 'research' },
+  { label: '经历', id: 'experience' },
+  { label: '项目', id: 'projects' },
+  { label: '论文', id: 'publications' },
 ];
+const anchorPrefix = currentPath === '/' ? '#' : '/#';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="魏子淇，返回首页"><span class="brand-mark">W.</span><span>魏子淇</span></a>
+    <a class="brand" href="/#about" aria-label="魏子淇，返回简介"><span class="brand-mark">W.</span><span>魏子淇</span></a>
     <nav class="nav" aria-label="主导航">
       {navItems.map((item) => (
-        <a href={item.href} aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href + '/')) ? 'page' : undefined}>{item.label}</a>
+        <a href={anchorPrefix + item.id} data-section={item.id} aria-current={currentPath === '/' && item.id === 'about' ? 'location' : undefined}>{item.label}</a>
       ))}
     </nav>
     <a class="header-contact" href="mailto:weiziqi9945@gmail.com">联系我 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav a[data-section]'));
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.section ?? ''))
+    .filter((section): section is HTMLElement => section !== null);
+
+  if (sections.length) {
+    let pending = false;
+
+    const updateCurrentSection = () => {
+      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+      const marker = window.scrollY + headerHeight + 32;
+      let currentId = sections[0].id;
+
+      for (const section of sections) {
+        if (section.offsetTop <= marker) currentId = section.id;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        currentId = sections[sections.length - 1].id;
+      }
+
+      for (const link of links) {
+        if (link.dataset.section === currentId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(() => {
+        updateCurrentSection();
+        pending = false;
+      });
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    updateCurrentSection();
+  }
+</script>
 
 <style>
   .site-header { position: sticky; top: 0; z-index: 20; height: var(--header-height); background: rgba(248,247,243,.96); border-bottom: 1px solid var(--color-border); backdrop-filter: blur(14px); }
@@ -27,9 +71,9 @@ const navItems = [
   .brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; font-size: .97rem; font-weight: 650; }
   .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--color-text); color: white; border-radius: 3px; font-family: Georgia, serif; font-size: 1.08rem; font-weight: 700; }
   .nav { display: flex; gap: 25px; margin-left: auto; }
-  .nav a { padding: 8px 0; color: var(--color-text-secondary); font-size: .88rem; white-space: nowrap; }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--color-text); }
-  .nav a[aria-current='page'] { border-bottom: 1px solid var(--color-primary); }
+  .nav a { padding: 8px 0; border-bottom: 1px solid transparent; color: var(--color-text-secondary); font-size: .88rem; white-space: nowrap; }
+  .nav a:hover, .nav a[aria-current='location'] { color: var(--color-text); }
+  .nav a[aria-current='location'] { border-bottom-color: var(--color-primary); }
   .header-contact { margin-left: 12px; padding-left: 24px; border-left: 1px solid var(--color-border); color: var(--color-primary); font-size: .87rem; font-weight: 600; white-space: nowrap; }
   @media (max-width: 760px) {
     .header-inner { gap: 14px; }

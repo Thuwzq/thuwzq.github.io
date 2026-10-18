@@ -3,17 +3,13 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer-inner">
-    <div><p class="name">魏子淇</p><p class="description">关注网络系统与传输技术。</p></div>
-    <div class="footer-links"><a href="https://github.com/Thuwzq" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:weiziqi9945@gmail.com">Email ↗</a></div>
+    <span>© {year} 魏子淇</span>
+    <div class="footer-links"><a href="https://github.com/Thuwzq" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:weiziqi9945@gmail.com">Email ↗</a><a href="/#about">返回顶部 ↑</a></div>
   </div>
-  <div class="container bottom"><span>© {year} 魏子淇</span><span>用心研究，认真构建。</span></div>
 </footer>
 <style>
   .footer { border-top: 1px solid var(--color-border); background: var(--color-bg-alt); }
-  .footer-inner { display: flex; justify-content: space-between; gap: 24px; padding-top: 45px; padding-bottom: 40px; }
-  .name { margin: 0 0 4px; font-weight: 650; }
-  .description { margin: 0; color: var(--color-text-secondary); font-size: .87rem; }
-  .footer-links { display: flex; gap: 22px; align-items: flex-start; font-size: .88rem; font-weight: 600; }
-  .bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; padding-bottom: 20px; border-top: 1px solid var(--color-border); color: var(--color-text-light); font-size: .75rem; }
-  @media (max-width: 600px) { .footer-inner { flex-direction: column; } }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; color: var(--color-text-secondary); font-size: .8rem; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  @media (max-width: 500px) { .footer-inner { flex-direction: column; gap: 12px; } }
 </style>
