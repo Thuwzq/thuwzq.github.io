@@ -1,90 +1,105 @@
 ---
-const currentPath = Astro.url.pathname;
+import { profile } from '../data/profile';
+
+const isHome = Astro.url.pathname === '/';
 const navItems = [
   { label: '简介', id: 'about' },
   { label: '研究', id: 'research' },
-  { label: '经历', id: 'experience' },
   { label: '项目', id: 'projects' },
   { label: '论文', id: 'publications' },
+  { label: '经历', id: 'experience' },
 ];
-const anchorPrefix = currentPath === '/' ? '#' : '/#';
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/#about" aria-label="魏子淇，返回简介"><span class="brand-mark">W.</span><span>魏子淇</span></a>
-    <nav class="nav" aria-label="主导航">
-      {navItems.map((item) => (
-        <a href={anchorPrefix + item.id} data-section={item.id} aria-current={currentPath === '/' && item.id === 'about' ? 'location' : undefined}>{item.label}</a>
+<header>
+  <div class="container">
+    <a class="brand" href="/#about">
+      {profile.name} <span lang="en">{profile.englishName}</span>
+    </a>
+    <nav aria-label="主导航">
+      {navItems.map(({ label, id }) => (
+        <a href={`${isHome ? '' : '/'}#${id}`} aria-current={isHome && id === 'about' ? 'location' : undefined}>
+          {label}
+        </a>
       ))}
     </nav>
-    <a class="header-contact" href="mailto:weiziqi9945@gmail.com">联系我 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <script>
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav a[data-section]'));
-  const sections = links
-    .map((link) => document.getElementById(link.dataset.section ?? ''))
-    .filter((section): section is HTMLElement => section !== null);
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('header nav a'))
+    .flatMap(link => {
+      const section = document.getElementById(link.hash.slice(1));
+      return section ? [{ link, section }] : [];
+    });
 
-  if (sections.length) {
-    let pending = false;
+  if (items.length) {
+    const root = document.documentElement;
+    let current: HTMLAnchorElement | undefined;
+    let scheduled = false;
 
-    const updateCurrentSection = () => {
-      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-      const marker = window.scrollY + headerHeight + 32;
-      let currentId = sections[0].id;
-
-      for (const section of sections) {
-        if (section.offsetTop <= marker) currentId = section.id;
+    function updateCurrent() {
+      scheduled = false;
+      const top = parseFloat(getComputedStyle(root).scrollPaddingTop) + 2;
+      const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      let active = items[0];
+      for (const item of items) {
+        if (item.section.getBoundingClientRect().top <= top) active = item;
       }
-
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-        currentId = sections[sections.length - 1].id;
+      if (atEnd) {
+        // On tall screens more than one anchor can land at the same scroll position.
+        active = items.find(({ link, section }) =>
+          link.hash === location.hash && section.getBoundingClientRect().top >= top - 4
+        ) ?? items[items.length - 1];
       }
+      if (current === active.link) return;
+      for (const { link } of items) link.removeAttribute('aria-current');
+      active.link.setAttribute('aria-current', 'location');
+      current = active.link;
+    }
 
-      for (const link of links) {
-        if (link.dataset.section === currentId) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
-
-    const scheduleUpdate = () => {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(() => {
-        updateCurrentSection();
-        pending = false;
-      });
-    };
+    function scheduleUpdate() {
+      if (!scheduled) requestAnimationFrame(updateCurrent);
+      scheduled = true;
+    }
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
-    updateCurrentSection();
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    updateCurrent();
   }
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 20; height: var(--header-height); background: rgba(248,247,243,.96); border-bottom: 1px solid var(--color-border); backdrop-filter: blur(14px); }
-  .header-inner { display: flex; align-items: center; height: 100%; gap: 36px; }
-  .brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; font-size: .97rem; font-weight: 650; }
-  .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--color-text); color: white; border-radius: 3px; font-family: Georgia, serif; font-size: 1.08rem; font-weight: 700; }
-  .nav { display: flex; gap: 25px; margin-left: auto; }
-  .nav a { padding: 8px 0; border-bottom: 1px solid transparent; color: var(--color-text-secondary); font-size: .88rem; white-space: nowrap; }
-  .nav a:hover, .nav a[aria-current='location'] { color: var(--color-text); }
-  .nav a[aria-current='location'] { border-bottom-color: var(--color-primary); }
-  .header-contact { margin-left: 12px; padding-left: 24px; border-left: 1px solid var(--color-border); color: var(--color-primary); font-size: .87rem; font-weight: 600; white-space: nowrap; }
-  @media (max-width: 760px) {
-    .header-inner { gap: 14px; }
-    .brand { font-size: .84rem; }
-    .brand-mark { width: 30px; height: 30px; }
-    .nav { gap: 15px; overflow-x: auto; scrollbar-width: none; }
-    .nav a { font-size: .8rem; }
-    .header-contact { display: none; }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    border-bottom: 1px solid var(--line);
   }
-  @media (max-width: 500px) {
-    .brand span:last-child { display: none; }
-    .nav { justify-content: space-between; width: 100%; gap: 10px; }
+  .container, nav, a { display: flex; align-items: center; }
+  .container { height: calc(var(--header-height) - 1px); justify-content: space-between; }
+  .brand { gap: 12px; color: var(--ink); font-size: 1.1rem; font-weight: 650; }
+  .brand span { color: var(--muted); font-size: .9375rem; font-weight: 450; }
+  nav { height: 100%; gap: clamp(20px, 3.2vw, 38px); }
+  nav a {
+    height: 100%;
+    color: var(--text);
+    font-size: .9375rem;
+    border-block: 2px solid transparent;
+  }
+  a:hover, nav [aria-current] { color: var(--blue); text-decoration: none; }
+  nav [aria-current] { border-bottom-color: currentColor; font-weight: 600; }
+  @media (max-width: 620px) {
+    .brand span { display: none; }
+    .brand { font-size: 1rem; }
+    nav a { font-size: .875rem; }
+    nav { gap: clamp(14px, 4.5vw, 24px); }
+  }
+  @media (max-width: 360px) {
+    .brand { display: none; }
+    nav { flex: 1; justify-content: space-between; }
   }
 </style>

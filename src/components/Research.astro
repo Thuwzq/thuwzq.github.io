@@ -1,0 +1,31 @@
+---
+import { researchInterests } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<section id="research" aria-labelledby="research-title">
+  <h2 class="section-title" id="research-title">研究方向</h2>
+  <ul>
+    {researchInterests.map(({ icon, title, description }) => (
+      <li>
+        <Icon name={icon} size={22} />
+        <div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px var(--column-gap); }
+  li { display: flex; gap: 14px; color: var(--blue); }
+  li :global(svg) { margin-top: 2px; flex-shrink: 0; }
+  h3 { font-size: 1.0625rem; }
+  p { color: var(--muted); margin-top: 4px; font-size: .9375rem; text-wrap: balance; }
+  @media (max-width: 680px) {
+    ul { grid-template-columns: 1fr; gap: 18px; }
+    li { gap: 10px; }
+  }
+</style>

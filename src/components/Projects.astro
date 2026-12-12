@@ -1,0 +1,39 @@
+---
+import { projects } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<section id="projects" aria-labelledby="projects-title">
+  <h2 class="section-title" id="projects-title">开源项目</h2>
+  <ul class="entries">
+    {projects.map(({ name, description, tags, link, privateRepo }) => (
+      <li>
+        <div>
+          <h3>
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              <span>{name}</span><Icon name="external" size={16} />
+            </a>
+          </h3>
+          <span class="tech">{tags.join(' · ')}{privateRepo && <small>需访问权限</small>}</span>
+        </div>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  li > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+  }
+  .tech { font-size: .875rem; color: var(--muted); }
+  small { display: inline-block; margin-left: 12px; font-size: .8125rem; }
+  p { margin-top: 6px; text-wrap: pretty; }
+  @media (max-width: 680px) {
+    li > div { flex-direction: column; }
+  }
+</style>

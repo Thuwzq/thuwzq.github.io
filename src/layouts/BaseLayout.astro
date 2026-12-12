@@ -1,10 +1,14 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
 interface Props {
   title: string;
-  description?: string;
 }
 
-const { title, description = "魏子淇的个人网站，关注网络系统与传输技术。" } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,18 +16,13 @@ const { title, description = "魏子淇的个人网站，关注网络系统与�
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={profile.name + '的个人主页。' + profile.bio} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>{title} | 魏子淇</title>
+    <title>{profile.name} {profile.englishName} | {title}</title>
   </head>
   <body>
+    <Header />
     <slot />
+    <Footer />
   </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-</style>

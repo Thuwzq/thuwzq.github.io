@@ -1,0 +1,62 @@
+---
+import { featuredWorks } from '../data/profile';
+import Icon from './Icon.astro';
+import WorkDiagram from './WorkDiagram.astro';
+---
+
+<section aria-labelledby="featured-title">
+  <h2 class="section-title" id="featured-title">代表工作</h2>
+  <div class="works">
+    {featuredWorks.map(({ illustration, title, summary, link, label, venue }) => (
+      <article>
+        <WorkDiagram kind={illustration} />
+        <h3>{title} {venue && <span lang="en">{venue}</span>}</h3>
+        <p>{summary}</p>
+        <a class="inline-link" href={link} aria-label={title + ' · ' + label}
+          target="_blank" rel="noopener noreferrer">
+          {label} <Icon name="external" size={15} />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .works {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
+  article {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr clamp(100px, 10vw, 128px);
+    grid-template-rows: auto 1fr auto;
+    gap: 8px 16px;
+  }
+  article + article::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--column-gap) / -2);
+    top: 2px;
+    bottom: 2px;
+    border-left: 1px solid var(--line);
+  }
+  h3 { font-size: 1.2rem; }
+  h3 span { margin-left: 6px; color: var(--blue); font-weight: 500; font-size: .9rem; white-space: nowrap; }
+  p { font-size: .9375rem; text-wrap: pretty; }
+  a { justify-self: start; font-size: .9rem; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  @media (max-width: 860px) {
+    article { grid-template-columns: 1fr 84px; column-gap: 8px; }
+  }
+  @media (max-width: 680px) {
+    .works { grid-template-columns: 1fr; row-gap: 22px; }
+    article { grid-template-columns: 1fr clamp(76px, 23vw, 108px); gap: 6px 12px; }
+    article + article::before { display: none; }
+  }
+  @media (max-width: 360px) {
+    article { grid-template-columns: 1fr 62px; }
+    h3 { font-size: 1.0625rem; }
+  }
+</style>

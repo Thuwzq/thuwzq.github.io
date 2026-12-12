@@ -1,0 +1,39 @@
+---
+import { profile, publications } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<section id="publications" aria-labelledby="publications-title">
+  <h2 class="section-title" id="publications-title">学术论文</h2>
+  <ul class="entries">
+    {publications.map(({ year, venue, type, title, authors, link }) => (
+      <li>
+        <span class="period">{year}</span>
+        <div>
+          <h3 lang="en">
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              <span>{title}</span><Icon name="external" size={16} />
+            </a>
+          </h3>
+          <p lang="en">
+            {authors.split(', ').map((name, index) => (
+              <>{index > 0 && ', '}{name === profile.englishName ? <strong>{name}</strong> : name}</>
+            ))}
+          </p>
+          <p class="venue"><span lang="en">{venue}</span> · {type}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; }
+  h3 { line-height: 1.5; text-wrap: pretty; }
+  p { margin-top: 5px; font-size: .9375rem; color: var(--muted); }
+  strong { color: var(--ink); font-weight: 650; white-space: nowrap; }
+  .venue span { color: var(--blue); font-weight: 600; }
+  @media (max-width: 680px) {
+    li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

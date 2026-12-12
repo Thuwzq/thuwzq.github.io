@@ -1,143 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { researchInterests, workExperience, education, projects, publications } from '../data/profile';
+import Intro from '../components/Intro.astro';
+import FeaturedWorks from '../components/FeaturedWorks.astro';
+import Research from '../components/Research.astro';
+import Projects from '../components/Projects.astro';
+import Publications from '../components/Publications.astro';
+import Experience from '../components/Experience.astro';
 ---
 
-<BaseLayout title="个人主页" description="魏子淇的个人主页：研究方向、教育与工作经历、开源项目和学术论文。">
-  <Header />
-  <main class="container personal-page">
-    <section id="about" class="intro" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <p class="overline">RESEARCHER / ENGINEER</p>
-        <h1 id="intro-title">魏子淇</h1>
-        <p class="intro-summary">
-          清华大学计算机科学与技术博士研究生，现于腾讯 TEG 从事传输层协议栈研发。
-          研究与工作聚焦于 QUIC / TCP、CDN 架构和视频传输。
-        </p>
-        <div class="contact-links" aria-label="联系方式">
-          <a href="mailto:weiziqi9945@gmail.com">Email <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/Thuwzq" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <img class="profile-photo" src="/self_photo.JPG" alt="魏子淇的照片" width="480" height="640" />
-    </section>
-
-    <section id="research" class="profile-section" aria-labelledby="research-title">
-      <div class="section-heading"><p class="overline">RESEARCH</p><h2 id="research-title">研究方向</h2></div>
-      <div class="section-content">
-        <ul class="research-list">
-          {researchInterests.map((interest) => (
-            <li><h3>{interest.title}</h3><p>{interest.description}</p></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="experience" class="profile-section" aria-labelledby="experience-title">
-      <div class="section-heading"><p class="overline">BACKGROUND</p><h2 id="experience-title">经历</h2></div>
-      <div class="section-content experience-groups">
-        <div>
-          <h3 class="group-title">工作经历</h3>
-          <ul class="timeline">
-            {workExperience.map((item) => (
-              <li><span class="period">{item.period}</span><div><h4>{item.organization}</h4><p>{item.role}</p></div></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 class="group-title">教育经历</h3>
-          <ul class="timeline">
-            {education.map((item) => (
-              <li><span class="period">{item.period}</span><div><h4>{item.organization}</h4><p>{item.role}</p></div></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="profile-section" aria-labelledby="projects-title">
-      <div class="section-heading"><p class="overline">PROJECTS</p><h2 id="projects-title">项目</h2></div>
-      <div class="section-content">
-        <ul class="project-list">
-          {projects.map((project) => (
-            <li>
-              <h3><a href={project.link} target="_blank" rel="noopener noreferrer">{project.name} <span aria-hidden="true">↗</span></a></h3>
-              <p>{project.description}</p>
-              <ul class="tags" aria-label="相关技术">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="publications" class="profile-section" aria-labelledby="publications-title">
-      <div class="section-heading"><p class="overline">PUBLICATIONS</p><h2 id="publications-title">论文</h2></div>
-      <div class="section-content">
-        <ul class="publication-list">
-          {publications.map((publication) => (
-            <li>
-              <p class="venue">{publication.venue}<span> · {publication.year} · {publication.type}</span></p>
-              <h3><a href={publication.link} target="_blank" rel="noopener noreferrer">{publication.title} <span aria-hidden="true">↗</span></a></h3>
-              <p class="authors">{publication.authors}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+<BaseLayout title="个人主页">
+  <main class="container">
+    <Intro />
+    <FeaturedWorks />
+    <Research />
+    <Projects />
+    <Publications />
+    <Experience />
   </main>
-  <Footer />
 </BaseLayout>
-
-<style>
-  .personal-page { max-width: 1000px; padding-bottom: 40px; }
-  section[id] { scroll-margin-top: calc(var(--header-height) + 28px); }
-  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 160px; align-items: start; gap: 64px; padding: 72px 0 64px; }
-  .intro h1 { margin: 0 0 22px; font-size: clamp(2.5rem, 5vw, 3.4rem); font-weight: 650; }
-  .intro-summary { margin-bottom: 14px; font-size: 1.03rem; line-height: 1.95; }
-  .profile-photo { display: block; width: 160px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--color-border); background: white; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; color: var(--color-primary); font-size: .88rem; font-weight: 600; }
-  .profile-section { display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 40px; padding: 42px 0; border-top: 1px solid var(--color-border); }
-  .section-heading .overline { margin-bottom: 10px; font-size: .67rem; }
-  .section-heading h2 { margin-bottom: 0; font-size: 1.45rem; font-weight: 650; }
-  .section-content { min-width: 0; }
-  .research-list, .timeline, .project-list, .publication-list, .tags { margin: 0; padding: 0; list-style: none; }
-  .research-list { display: grid; gap: 18px; }
-  .research-list h3 { margin-bottom: 3px; font-size: .98rem; font-weight: 600; }
-  .research-list p { margin-bottom: 0; color: var(--color-text-secondary); font-size: .88rem; }
-  .experience-groups { display: grid; gap: 30px; }
-  .group-title { margin-bottom: 16px; color: var(--color-text-secondary); font-size: .85rem; font-weight: 500; }
-  .timeline { display: grid; gap: 20px; }
-  .timeline > li { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 20px; }
-  .period { padding-top: 2px; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .72rem; }
-  .timeline h4 { margin-bottom: 4px; font-size: .98rem; font-weight: 600; }
-  .timeline p { margin-bottom: 0; color: var(--color-text-secondary); font-size: .86rem; }
-  .project-list > li + li, .publication-list > li + li { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border-light); }
-  .project-list h3 { margin-bottom: 9px; font-size: 1.12rem; font-weight: 600; }
-  .project-list h3 span, .publication-list h3 span { display: inline-block; color: var(--color-primary); font-size: .9em; }
-  .project-list p { margin-bottom: 12px; color: var(--color-text-secondary); font-size: .88rem; line-height: 1.9; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .7rem; }
-  .tags li + li::before { content: '·'; margin-right: 8px; color: var(--color-text-light); }
-  .venue { margin-bottom: 9px; color: var(--color-primary); font-size: .79rem; font-weight: 600; }
-  .venue span { color: var(--color-text-secondary); font-size: .75rem; font-weight: 400; }
-  .publication-list h3 { margin-bottom: 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.6; letter-spacing: -.01em; }
-  .authors { margin-bottom: 0; color: var(--color-text-secondary); font-size: .8rem; line-height: 1.8; }
-  @media (max-width: 760px) {
-    .intro { grid-template-columns: minmax(0, 1fr) 120px; gap: 30px; padding-top: 48px; padding-bottom: 42px; }
-    .profile-photo { width: 120px; }
-    .profile-section { grid-template-columns: 1fr; gap: 24px; padding: 34px 0; }
-    .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; }
-    .section-heading .overline { order: 1; margin-bottom: 0; }
-    .section-heading h2 { font-size: 1.3rem; }
-  }
-  @media (max-width: 480px) {
-    .intro { position: relative; display: block; padding-top: 36px; }
-    .intro-copy > .overline { max-width: calc(100% - 110px); margin-top: 8px; font-size: .63rem; }
-    .intro h1 { max-width: calc(100% - 110px); margin-bottom: 36px; font-size: 2.2rem; }
-    .profile-photo { position: absolute; top: 30px; right: 0; width: 86px; }
-    .intro-summary { font-size: .96rem; }
-    .timeline > li { grid-template-columns: 1fr; gap: 5px; }
-    .venue span { display: block; }
-  }
-</style>

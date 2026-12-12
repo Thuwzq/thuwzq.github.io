@@ -1,15 +1,21 @@
 ---
-const year = new Date().getFullYear();
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
 ---
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© {year} 魏子淇</span>
-    <div class="footer-links"><a href="https://github.com/Thuwzq" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:weiziqi9945@gmail.com">Email ↗</a><a href="/#about">返回顶部 ↑</a></div>
-  </div>
+
+<footer class="container">
+  <span>© {new Date().getFullYear()} {profile.englishName}</span>
+  <a class="inline-link" href="/#about">返回顶部 <Icon name="up" size={16} /></a>
 </footer>
+
 <style>
-  .footer { border-top: 1px solid var(--color-border); background: var(--color-bg-alt); }
-  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; color: var(--color-text-secondary); font-size: .8rem; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-  @media (max-width: 500px) { .footer-inner { flex-direction: column; gap: 12px; } }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .875rem;
+  }
 </style>

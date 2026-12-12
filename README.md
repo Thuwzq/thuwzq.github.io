@@ -4,13 +4,13 @@
 
 ## 网站模块
 
-所有内容位于首页，顶部导航通过锚点跳转：
+所有内容位于首页，顶部导航通过锚点跳转。
 
-- **简介**（`#about`）- 个人介绍、照片与联系方式
+- **简介**（`#about`）- 个人介绍、照片、联系方式及两项代表工作
 - **研究方向**（`#research`）- 传输层协议、CDN 架构、视频传输、边缘云模型部署与推理优化
-- **经历**（`#experience`）- 工作与教育经历
 - **项目**（`#projects`）- 开源项目与工程实践
 - **论文**（`#publications`）- 学术论文
+- **经历**（`#experience`）- 工作与教育经历
 
 原有的 `/about`、`/projects`、`/publications` 路径会跳转到首页对应段落。
 
@@ -36,8 +36,7 @@ npm run preview
 
 ## 自定义
 
-- 个人介绍与页面排版：修改 `src/pages/index.astro`
-- 研究方向、经历、项目与论文：修改 `src/data/profile.ts`
-- 照片：替换 `public/self_photo.JPG`
-- 样式：修改 `src/styles/global.css` 中的 CSS 变量
-- 导航：修改 `src/components/Header.astro` 中的 `navItems`
+- 在 `src/data/profile.ts` 中更新个人信息、代表工作、研究方向、项目、论文和经历。论文的 `venue` 只填会议或期刊名，年份写在 `year` 字段。
+- 在 `src/pages/index.astro` 中调整区块顺序，同步更新 `src/components/Header.astro` 中的 `navItems`。
+- 替换 `public/self_photo.JPG` 可更新照片。
+- 全局样式位于 `src/styles/global.css`，各区块的布局由 `src/components/` 下的同名组件控制。

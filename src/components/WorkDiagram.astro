@@ -1,0 +1,53 @@
+---
+interface Props {
+  kind: 'inference' | 'multipath';
+}
+const { kind } = Astro.props;
+---
+
+<svg viewBox="0 0 128 108" fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {kind === 'inference' ? (
+    <g>
+      <path d="M16 34v40m48-16v41m48-65v40" stroke-dasharray="2 4" stroke="#91afd0"/>
+      {[40, 20, 0].map((y, i) => (
+        <g transform={`translate(0 ${y})`}>
+          <path d="M16 30l48 24 48-24v6L64 60 16 36Z" fill={i === 2 ? '#8fb2da' : '#c1d6ed'} />
+          <path d="M64 54v6" />
+          <path d="M16 30 64 6l48 24-48 24Z" fill={i === 2 ? '#e5f0fa' : '#f5f9fe'} />
+        </g>
+      ))}
+      <g transform="matrix(1 .5 -1 .5 64 12)">
+        {[0, 14, 28].map(y => [0, 14, 28].map(x => (
+          <rect x={x} y={y} width="10" height="10" rx="1.5"
+            fill={x === y ? '#4378ae' : '#fff'} stroke-width="1" />
+        )))}
+      </g>
+    </g>
+  ) : (
+    <g>
+      <path d="M15 54C36 54 32 16 64 16s28 38 49 38M15 54h98"
+        stroke="#356fae" stroke-width="2"/>
+      <path d="M15 54C36 54 32 92 64 92s28-38 49-38" stroke="#6997c7" stroke-width="2"/>
+      <path d="M39 24l6-2-1 6m35 22 5 4-5 4M39 84l6 2-1-6" />
+      <circle cx="15" cy="54" r="10" fill="#e5effa"/>
+      <circle cx="113" cy="54" r="10" fill="#e5effa"/>
+      <circle cx="15" cy="54" r="4" fill="currentColor"/>
+      <path d="M111 50l6 4-6 4Z" fill="currentColor"/>
+      {[16, 54, 92].map(y => (
+        <rect x="57" y={y-6} width="14" height="12" rx="3" fill="#fff" />
+      ))}
+      <path d="M61 16h6m-6 38h6m-6 38h6" stroke="#6391bd" />
+      <path d="M64 25v20m0 18v20" stroke-dasharray="2 5" stroke="#adc4dc"/>
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    grid-area: 1 / 2 / 4;
+    align-self: center;
+    color: var(--blue);
+  }
+</style>

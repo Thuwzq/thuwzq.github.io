@@ -1,0 +1,85 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<section id="about" aria-labelledby="intro-title">
+  <div class="identity">
+    <h1 id="intro-title">{profile.name} <span lang="en">{profile.englishName}</span></h1>
+    <div class="affiliations">
+      <p><Icon name="school" /> <span><strong>{profile.school}</strong> <span class="role">{profile.degree}</span></span></p>
+      <p><Icon name="work" /> <span><strong>{profile.employer}</strong> <span class="role">{profile.position}</span></span></p>
+    </div>
+  </div>
+  <img src="/self_photo.JPG" alt={profile.name + '的照片'} width="480" height="640" />
+  <p class="bio">{profile.bio}</p>
+  <div class="contact">
+    <a class="inline-link" href={'mailto:' + profile.email}>
+      <Icon name="email" size={18} />{profile.email}
+    </a>
+    <a class="inline-link" href={profile.github} target="_blank" rel="noopener noreferrer">
+      <Icon name="github" size={18} />GitHub
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    column-gap: var(--column-gap);
+    row-gap: 16px;
+    align-items: center;
+    padding-top: clamp(36px, 5vw, 60px);
+  }
+  h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-bottom: 18px;
+    font-size: clamp(2.2rem, 4vw, 2.75rem);
+    letter-spacing: .02em;
+    line-height: 1.25;
+  }
+  h1 span {
+    font-size: .68em;
+    font-weight: 450;
+    color: var(--muted);
+    letter-spacing: -.02em;
+  }
+  .identity p { display: flex; gap: 10px; }
+  .identity p + p { margin-top: 4px; }
+  .identity :global(svg) { flex: none; margin-top: .24em; color: var(--muted); }
+  .identity strong { color: var(--ink); font-weight: 550; }
+  .role::before { content: '· '; }
+  img {
+    grid-area: 1 / 2 / 4;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .bio { max-width: 41em; text-wrap: balance; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: .9375rem; }
+  .contact a { min-height: 32px; }
+
+  @media (max-width: 680px) {
+    section { grid-template-columns: minmax(0, 1fr) 84px; gap: 14px 18px; padding-top: 28px; }
+    img { grid-row: 1; }
+    h1 { margin-bottom: 0; font-size: 2rem; }
+    .identity { display: contents; }
+    .affiliations, .bio, .contact { grid-column: 1 / -1; }
+    .identity p { font-size: .9375rem; gap: 8px; }
+    .contact { gap: 4px 18px; font-size: .875rem; }
+  }
+  @media (max-width: 460px) {
+    h1 { flex-direction: column; gap: 6px; }
+    .bio { text-wrap: pretty; }
+  }
+  @media (max-width: 360px) {
+    .role { display: block; color: var(--muted); }
+    .role::before { content: none; }
+    .contact { gap: 4px 12px; font-size: .8125rem; }
+  }
+</style>

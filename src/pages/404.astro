@@ -1,46 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="页面未找到">
-  <Header />
-  <main class="page-content">
-    <div class="container">
-      <div class="not-found">
-        <div class="not-found-code">404</div>
-        <h1>页面未找到</h1>
-        <p>抱歉，你访问的页面不存在或已被移除。</p>
-        <a href="/" class="btn btn--primary">返回首页</a>
-      </div>
-    </div>
+  <main class="container">
+    <p>404</p>
+    <h1>页面未找到</h1>
+    <a href="/">返回首页</a>
   </main>
-  <Footer />
 </BaseLayout>
 
 <style>
-  .not-found {
+  main {
+    min-height: calc(100svh - var(--header-height) - 70px);
+    display: grid;
+    place-content: center;
     text-align: center;
-    padding: 80px 0;
+    gap: 12px;
   }
-
-  .not-found-code {
-    font-size: 6rem;
-    font-weight: 800;
-    color: var(--color-primary);
-    opacity: 0.3;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-
-  .not-found h1 {
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-  }
-
-  .not-found p {
-    color: var(--color-text-secondary);
-    margin-bottom: 24px;
-  }
+  p { color: var(--blue); font-size: 1.25rem; font-weight: 600; }
 </style>
